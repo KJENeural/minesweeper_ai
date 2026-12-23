@@ -95,7 +95,7 @@ board[2][2] = -1
 # Cell (1,1) touches all three mines
 assert count_neighboring_mines(board, 1, 1) == 3
 
-# Cell (0,2) touches one mines
+# Cell (0,2) touches one mine
 assert count_neighboring_mines(board, 0, 2) == 1
 
 # Cell (4,4) touches no mines

@@ -54,6 +54,12 @@ try:
 except ValueError:
     pass
 
+# Test maximum valid mine count
+full_board = create_board(3, 3)
+place_mines(full_board, 9)
+
+assert all(cell == -1 for row in full_board for cell in row)
+
 print("Mine placement tests passed!")
 
 
@@ -77,6 +83,18 @@ assert set(get_neighbors(board, 4, 4)) == {
     (4, 3),         (4, 5),
     (5, 3), (5, 4), (5, 5)
 }
+
+# Test single-cell board
+single_board = create_board(1, 1)
+
+assert get_neighbors(single_board, 0, 0) == []
+assert count_neighboring_mines(single_board, 0, 0) == 0
+
+# Test rectangular board
+rectangular_board = create_board(3, 5)
+
+assert len(get_neighbors(rectangular_board, 1, 2)) == 8
+assert len(get_neighbors(rectangular_board, 0, 0)) == 3
 
 print("Neighbour identification tests passed!")
 
